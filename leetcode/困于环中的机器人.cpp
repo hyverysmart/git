@@ -4,36 +4,31 @@ using namespace std;
 
 class Solution
 {
-    static constexpr int dirs[4][2] = {
-        {0, 1},  // North
-        {1, 0},  // East
-        {0, -1}, // South
-        {-1, 0}  // West
-    };
-
 public:
     bool isRobotBounded(string instructions)
     {
-        int x = 0, y = 0, k = 0;
-
-        for (char c : instructions)
+        vector<vector<int>> direc{{1, 0}, {0, 1}, {-1, 0}, {0, -1}};
+        int x = 0, y = 0;
+        int direcindex = 0;
+        for (char &instruction : instructions)
         {
-            if (c == 'G')
+            if (instruction == 'G')
             {
-                x += dirs[k][0];
-                y += dirs[k][1];
+                x += direc[direcindex][0];
+                y += direc[direcindex][1];
             }
-            else if (c == 'R')
+            else if (instruction == 'L')
             {
-                k = (k + 1) % 4;
+                direcindex += 3;
+                direcindex %= 4;
             }
-            else if (c == 'L')
+            else
             {
-                k = (k + 3) % 4;
+                direcindex += 1;
+                direcindex %= 4;
             }
         }
-
-        return k != 0 || (x == 0 && y == 0);
+        return direcindex != 0 || (x == 0 && y == 0);
     }
 };
 
